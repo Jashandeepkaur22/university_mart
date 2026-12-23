@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import axios from "axios";
+import axiosInstance from '../../../api/axiosInstance';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import ROUTES from '../../../navigation/Routes';
@@ -98,7 +99,7 @@ function University() {
       formData.append("name", form.name);
       formData.append("image", form.image, form.image.name);
 
-      axios.post("http://localhost:8081/university", formData, {
+      axiosInstance.post("http://localhost:8081/university", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         toast.success(d.data.message);
@@ -117,7 +118,7 @@ function University() {
       formData.append("image", form.image, form.image.name);
       formData.append("id", universityId);
 
-      axios.put("http://localhost:8081/university", formData, {
+      axiosInstance.put("http://localhost:8081/university", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         toast.success(d.data.message);
@@ -134,7 +135,7 @@ function University() {
       let ans = window.confirm("Do you want to delete this university?");
       if (!ans) return;
 
-      axios.delete("http://localhost:8081/university", { data: { id: id } })
+      axiosInstance.delete("http://localhost:8081/university", { data: { id: id } })
         .then((d) => {
           toast.success(d.data.message);
           getUniversities();

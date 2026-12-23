@@ -3,6 +3,7 @@ import ROUTES from './Routes'
 
 import {BrowserRouter , Routes , Route} from 'react-router-dom'
 import Header from '../componets/Header'
+import ProtectedRoute from './ProtectedRoute'
 
 
 
@@ -22,9 +23,9 @@ function Navigation() {
                <Route path={ROUTES.root.name}element={ROUTES.root.component}/>
                <Route path={ROUTES.home.name}element={ROUTES.home.component}/>
 
-        <Route path={ROUTES.universityAdmin.name}element={ROUTES.universityAdmin.component}/>
-        <Route path={ROUTES.departmentAdmin.name}element={ROUTES.departmentAdmin.component}/> 
-         <Route path={ROUTES.productAdmin.name}element={ROUTES.productAdmin.component}/>
+        <Route path={ROUTES.universityAdmin.name} element={<ProtectedRoute role="admin">{ROUTES.universityAdmin.component}</ProtectedRoute>}/>
+        <Route path={ROUTES.departmentAdmin.name} element={<ProtectedRoute role="admin">{ROUTES.departmentAdmin.component}</ProtectedRoute>}/> 
+         <Route path={ROUTES.productAdmin.name} element={<ProtectedRoute role="admin">{ROUTES.productAdmin.component}</ProtectedRoute>}/>
         <Route path={ROUTES.DepartmentUser.name}element={ROUTES.DepartmentUser.component}/>
          <Route path={ROUTES.productUser.name}element={ROUTES.productUser.component}/> 
          <Route path={ROUTES.ProductDetails.name}element={ROUTES.ProductDetails.component}/> 

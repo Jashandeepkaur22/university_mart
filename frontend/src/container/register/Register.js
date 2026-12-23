@@ -188,7 +188,7 @@ function Register() {
   };
 
   function saveUser() {
-    axios.post("http://localhost:8082/register", form).then((d) => {
+    axios.post("http://localhost:8081/register", form).then((d) => {
       alert(d.data.message);
       navigate(ROUTES.login.name);
     }).catch(() => {
@@ -245,7 +245,7 @@ function Register() {
                 <label className='col-4'>{field.charAt(0).toUpperCase() + field.slice(1)}</label>
                 <div className='col-8'>
                   <input
-                    type='text'
+                    type={field.includes('password') ? 'password' : 'text'}
                     name={field}
                     className='form-control'
                     placeholder={field}

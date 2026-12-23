@@ -15,6 +15,7 @@ function Login() {
     axios.post("http://localhost:8081/login",form).then((d)=>{
       localStorage.setItem("id",d.data.id);
       localStorage.setItem("role",d.data.role);
+      localStorage.setItem("token",d.data.token);
       if(d.data.role=="admin")navigate(ROUTES.universityAdmin.name);
       else navigate(ROUTES.root.name);
     }).catch((e)=>{

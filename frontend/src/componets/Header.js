@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ROUTES from '../navigation/Routes';
 
 
 function Headers() {
   const[user,setUser]=useState({id:null,role:null});
   const navigate=useNavigate();
+  const location=useLocation();
   useEffect(()=>{
     let id=localStorage.getItem("id")
     let role=localStorage.getItem("role")
-    if(id) setUser({id:id, role:role});
-  },[]);
+    setUser({id:id, role:role});
+  },[location]);
   function renderMenu()
   {
     if(user?.role=="admin"){

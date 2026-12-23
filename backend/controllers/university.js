@@ -28,9 +28,9 @@ export const Updateuniversity=async(req,res)=>{
 };
 export const DeleteUniversity=async(req,res)=>{
     try {
-        const univData=await universityModel.deleteOne();
-        if(univData)
-            res.status(200).send({messade:"unable to deleted"});
+        const univData=await universityModel.deleteOne({_id:req.body.id});
+        if(univData.deletedCount>0) res.status(200).send({message:"university deleted"});
+        else res.status(404).send({message:"university not found"});
     } catch (error) {
         console.log("fail to submit data")
     }

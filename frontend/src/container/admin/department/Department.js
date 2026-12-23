@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import axiosInstance from '../../../api/axiosInstance';
 import ROUTES from '../../../navigation/Routes';
 
 // Query Hook
@@ -52,7 +53,7 @@ useEffect(()=>{
       formData.append("image", form.image, form.image?.name);
       formData.append("universityId", query.get("universityId"));
 
-      axios.post("http://localhost:8081/department", formData, {
+      axiosInstance.post("http://localhost:8081/department", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         alert(d.data.message);
@@ -72,7 +73,7 @@ useEffect(()=>{
       formData.append("universityId", query.get("id"));
       formData.append("id", departmentId);
 
-      axios.put("http://localhost:8081/department", formData, {
+      axiosInstance.put("http://localhost:8081/department", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         alert(d.data.message);
@@ -86,7 +87,7 @@ useEffect(()=>{
 
   const deleteDepartment = (id) => {
     try {
-      axios.delete("http://localhost:8081/department", { data: { id: id } })
+      axiosInstance.delete("http://localhost:8081/department", { data: { id: id } })
         .then((d) => {
           alert(d.data.message);
           getDepartmentByUniversity();

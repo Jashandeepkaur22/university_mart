@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import axiosInstance from '../../../api/axiosInstance';
 
 // useQuery Hook
 function useQuery() {
@@ -60,7 +61,7 @@ function Product() {
       formData.append("qty", form.qty);
       formData.append("departmentId", query.get("id"));
 
-      axios.post("http://localhost:8081/product", formData, {
+      axiosInstance.post("http://localhost:8081/product", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         alert(d.data.message);
@@ -85,7 +86,7 @@ function Product() {
       formData.append("departmentId", query.get("id"));
       formData.append("id", productId);
 
-      axios.put("http://localhost:8081/product", formData, {
+      axiosInstance.put("http://localhost:8081/product", formData, {
         headers: { "Content-Type": "multipart/form-data" }
       }).then((d) => {
         alert(d.data.message);
@@ -102,7 +103,7 @@ function Product() {
       let ans = window.confirm("Do you want to delete this product?");
       if (!ans) return;
 
-      axios.delete("http://localhost:8081/product", { data: { id: id } })
+      axiosInstance.delete("http://localhost:8081/product", { data: { id: id } })
         .then((d) => {
           alert(d.data.message);
           getProductByDepartment();
